@@ -23,7 +23,7 @@
 │   │   ├── gallery.js  갤러리 그리드 + 라이트박스 (깨진 사진은 자동으로 뺌)
 │   │   ├── join.js     가입 페이지 신청서 영역 (항목 안내 · 바로 작성 · QR · 공유)
 │   │   ├── instagram.js 인스타 섹션에 최근 게시물 표시 (data/instagram.json)
-│   │   ├── notice.js   메인 페이지 공지 팝업 (data/notice.json)
+│   │   ├── notice.js   공지 팝업 (data/notice.json, 메인 · 가입 페이지)
 │   │   └── vendor/
 │   │       └── qrcode.js  QR 생성 라이브러리 (qrcode-generator 2.0.4, MIT)
 │   └── img/            히어로 · 갤러리 이미지 (현재는 자리표시용 SVG)
@@ -33,7 +33,7 @@
 └── data/               ← 내용 수정은 대부분 여기서만 하면 됩니다
     ├── club.json       동아리 기본 정보 (이름 · 활동 지역 · 회비 · 모임 시간 · 연락처 · 모집)
     ├── schedule.json   일정
-    ├── notice.json     메인 페이지 공지 팝업
+    ├── notice.json     공지 팝업 (메인 · 가입 페이지)
     ├── gallery.json    기본 사진 목록 — 구글 포토 앨범을 못 읽을 때만 쓰임
     ├── instagram.json  빈 목록 — 배포할 때 인스타 최근 게시물로 채워짐
     └── faq.json        자주 묻는 질문
@@ -110,7 +110,8 @@ JSON에서 자주 실수하는 것:
 
 ### 공지 팝업
 
-메인 페이지에 들어오면 `data/notice.json` 의 공지가 팝업으로 뜹니다.
+메인 페이지와 가입 페이지에 들어오면 `data/notice.json` 의 공지가 팝업으로 뜹니다.
+한 페이지에서 닫으면 같은 방문 동안 다른 페이지에서도 다시 뜨지 않습니다.
 
 ```json
 {
