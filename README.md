@@ -30,6 +30,7 @@
 ├── scripts/
 │   ├── gallery-from-album.mjs        구글 포토 앨범 → 갤러리 (배포 때 실행)
 │   └── instagram-from-feedframer.mjs 인스타 최근 게시물 → 인스타 섹션 (배포 때 실행)
+├── bot/                디스코드에서 채팅으로 사이트를 고치는 봇 (bot/README.md)
 └── data/               ← 내용 수정은 대부분 여기서만 하면 됩니다
     ├── club.json       동아리 기본 정보 (이름 · 활동 지역 · 회비 · 모임 시간 · 연락처 · 모집)
     ├── schedule.json   일정
@@ -50,7 +51,11 @@
 
 ## 어디서 고치나
 
-개발 환경을 따로 갖추지 않아도 **GitHub 웹에서 바로** 고칠 수 있습니다.
+**디스코드 봇**이 켜져 있으면 사이트 수정 채널에 하고 싶은 것을 쓰기만 하면 됩니다.
+봇이 고친 내용을 보여 주고, **사이트에 배포** 버튼을 누르면 반영됩니다. 설치와 사용법은
+[`bot/README.md`](bot/README.md) 에 있습니다.
+
+직접 고칠 때는 개발 환경을 따로 갖추지 않아도 **GitHub 웹에서 바로** 고칠 수 있습니다.
 
 1. 고칠 파일을 저장소에서 연 뒤 연필 아이콘(✏️)을 누릅니다.
    `data/club.json` 바로 가기: `github.com/gonewroad/climbing_club/edit/main/data/club.json`
@@ -325,7 +330,7 @@ Pages 사이트를 새로 만들 권한이 없어서 자동화할 수 없습니�
 
 이후에는 `main` 에 푸시할 때마다 자동 배포됩니다.
 
-`README.md`, `CLAUDE.md`, `scripts/` 같은 관리용 파일과 `club.json` 의 앨범 주소는 배포할 때
+`README.md`, `CLAUDE.md`, `scripts/`, `bot/` 같은 관리용 파일과 `club.json` 의 앨범 주소는 배포할 때
 빼므로 사이트 주소로는 열리지 않습니다. 방문자에게 보이는 문구에는 파일 이름 같은 관리용
 안내를 넣지 마세요.
 

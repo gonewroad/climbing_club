@@ -85,7 +85,7 @@ jobs:
       - name: 관리용 파일 빼기
         if: steps.decide.outputs.deploy == 'true'
         run: |
-          rm -rf README.md CLAUDE.md scripts .gitignore .nojekyll
+          rm -rf README.md CLAUDE.md scripts bot .gitignore .nojekyll
           jq 'del(.galleryAlbumUrl)' data/club.json > club.json.tmp
           mv club.json.tmp data/club.json
 

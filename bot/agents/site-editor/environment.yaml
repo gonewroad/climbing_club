@@ -1,0 +1,9 @@
+# 에이전트가 작업하는 컨테이너. 사이트 저장소를 받아 오는 것 말고는 인터넷을 쓰지 않는다.
+name: kraken-site-editor
+config:
+  type: cloud
+  networking:
+    type: limited
+    allow_package_managers: false
+    allowed_hosts:
+      - github.com

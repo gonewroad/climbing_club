@@ -1,0 +1,22 @@
+{
+  "name": "kraken-site-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "디스코드에서 채팅으로 동아리 사이트를 고치는 봇",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "discord.js": "^14.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  }
+}
