@@ -243,7 +243,7 @@
 
     const items = await getJSON("data/faq.json");
     if (!items || !items.length) {
-      showState(target, "FAQ를 불러오지 못했습니다. data/faq.json 을 확인해 주세요.");
+      showState(target, "FAQ를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.");
       return;
     }
 

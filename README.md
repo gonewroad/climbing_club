@@ -279,6 +279,9 @@ Pages 사이트를 새로 만들 권한이 없어서 자동화할 수 없습니�
 
 이후에는 `main` 에 푸시할 때마다 자동 배포됩니다.
 
+`README.md`, `CLAUDE.md`, `scripts/` 같은 관리용 파일은 배포할 때 빼므로 사이트 주소로는
+열리지 않습니다. 방문자에게 보이는 문구에는 파일 이름 같은 관리용 안내를 넣지 마세요.
+
 워크플로 없이 가고 싶다면 Source 를 **Deploy from a branch** (`main` / `/ (root)`)
 로 두어도 됩니다. 그때는 `.github/workflows/deploy-pages.yml` 을 지우세요.
 

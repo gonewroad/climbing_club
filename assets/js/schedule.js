@@ -71,10 +71,8 @@
 
     const items = await getJSON("data/schedule.json");
     if (!items || !items.length) {
-      showState(
-        target,
-        "일정을 불러오지 못했습니다. 로컬에서는 간단한 웹 서버로 열어주세요. (data/schedule.json)"
-      );
+      // 원인(파일 경로 등)은 개발자도구 Console 에 남습니다. 방문자에게는 안내만 보여 줍니다.
+      showState(target, "일정을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.");
       return;
     }
 
