@@ -1,67 +1,26 @@
 /* ===========================================================
    instagram.js — 인스타 섹션에 최근 게시물 표시
-   방문자 브라우저가 Feedframer 에서 바로 불러옵니다. 사진을 저장소에
-   저장하지 않으므로, 인스타에서 지운 게시물은 Feedframer 가 갱신되는 대로
-   사이트에서도 사라집니다.
+   게시물 목록(data/instagram.json)은 배포할 때 Feedframer 에서 가져와 만듭니다
+   (scripts/instagram-from-feedframer.mjs). Feedframer 키는 사이트에 올라가지 않습니다.
 
-   - 키는 data/club.json 의 contact.instagramFeedKey 에 둡니다. Feedframer 키는
-     이 계정의 공개 게시물을 읽는 것만 가능해서 페이지에 보여도 괜찮습니다.
    - 인스타 섹션 근처까지 스크롤했을 때만 불러옵니다 (원본 사진이 큼).
-   - 키가 없거나 불러오기에 실패하면 HTML 의 자리표시 그림을 그대로 둡니다.
+   - 목록이 비었거나 불러오기에 실패하면 HTML 의 자리표시 그림을 그대로 둡니다.
    =========================================================== */
 
 (function () {
   "use strict";
-
-  const FEED_ENDPOINT = "https://feedframer.com/api/v1/me";
 
   const BADGES = {
     VIDEO: "영상",
     CAROUSEL_ALBUM: "여러 장",
   };
 
-  /* ---------- 게시물 정리 ---------- */
-
   function isInstagramLink(url) {
     return /^https:\/\/(www\.)?instagram\.com\//.test(url || "");
   }
 
-  function isImageUrl(url) {
-    if (!/^https:\/\//.test(url || "")) return false;
-    try {
-      // 여러 장 게시물의 첫 장이 영상이면 mediaUrl 이 영상 파일입니다.
-      return !/\.(mp4|mov|webm)$/i.test(new URL(url).pathname);
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function imageOf(post) {
-    const type = String(post.mediaType || "").toUpperCase();
-    const candidates = type === "VIDEO" ? [post.thumbnailUrl] : [post.mediaUrl, post.thumbnailUrl];
-    return candidates.find(isImageUrl) || "";
-  }
-
-  function altOf(post) {
-    const text = String(post.altText || post.caption || "").replace(/\s+/g, " ").trim();
-    if (!text) return "인스타그램 게시물";
-    return text.length > 100 ? text.slice(0, 99) + "…" : text;
-  }
-
-  /* ---------- 불러오기 ---------- */
-
-  async function fetchPosts(key) {
-    const url = new URL(FEED_ENDPOINT);
-    url.searchParams.set("api_key", key);
-    try {
-      const res = await fetch(url.toString());
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const feed = await res.json();
-      return Array.isArray(feed.posts) ? feed.posts : [];
-    } catch (err) {
-      console.warn("[인스타 피드] 불러오기 실패:", err.message);
-      return [];
-    }
+  function isHttps(url) {
+    return /^https:\/\//.test(url || "");
   }
 
   /** 사진을 불러와 보고 성공한 것만 돌려줍니다. 실패하면 null. */
@@ -93,7 +52,7 @@
       index += batch.length;
       const results = await Promise.all(
         batch.map(function (post) {
-          return loadImage(imageOf(post)).then(function (img) {
+          return loadImage(post.image).then(function (img) {
             return img ? { post: post, img: img } : null;
           });
         })
@@ -105,19 +64,17 @@
     return tiles;
   }
 
-  /* ---------- 그리기 ---------- */
-
   function buildTile(post, img) {
     const link = document.createElement("a");
     link.className = "insta__post";
-    link.href = post.permalink;
+    link.href = post.link;
     link.target = "_blank";
     link.rel = "noopener";
 
-    img.alt = altOf(post);
+    img.alt = post.alt || "인스타그램 게시물";
     link.appendChild(img);
 
-    const badge = BADGES[String(post.mediaType || "").toUpperCase()];
+    const badge = BADGES[String(post.type || "").toUpperCase()];
     if (badge) {
       const tag = document.createElement("span");
       tag.className = "insta__badge";
@@ -127,13 +84,16 @@
     return link;
   }
 
-  async function render(target, key) {
-    const posts = (await fetchPosts(key)).filter(function (post) {
-      return isInstagramLink(post.permalink) && imageOf(post);
+  async function render(target) {
+    const list = await window.App.getJSON("data/instagram.json");
+    const posts = (Array.isArray(list) ? list : []).filter(function (post) {
+      return post && isInstagramLink(post.link) && isHttps(post.image);
     });
+    if (!posts.length) return; // 자리표시 그림 유지
+
     const limit = Number(target.dataset.limit) || 4;
     const tiles = await loadTiles(posts, limit);
-    if (!tiles.length) return; // 하나도 못 불러오면 자리표시 그림 유지
+    if (!tiles.length) return;
 
     target.innerHTML = "";
     tiles.forEach(function (tile) {
@@ -158,15 +118,10 @@
     observer.observe(node);
   }
 
-  /* ---------- 실행 ---------- */
-
-  window.App.club.then(function (club) {
-    const target = document.querySelector("[data-instagram]");
-    const key = String((club && club.contact && club.contact.instagramFeedKey) || "").trim();
-    if (!target || !key) return;
-
+  const target = document.querySelector("[data-instagram]");
+  if (target && window.App) {
     whenNear(target, function () {
-      render(target, key);
+      render(target);
     });
-  });
+  }
 })();

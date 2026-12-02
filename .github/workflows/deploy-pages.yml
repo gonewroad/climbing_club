@@ -40,21 +40,13 @@ jobs:
       - name: Pages 설정 읽기
         uses: actions/configure-pages@v5
 
-      # 인스타 피드는 방문자 브라우저가 Feedframer 를 직접 부르므로 키가 사이트 파일에
-      # 들어 있어야 한다. 저장소에 커밋하면 기록에 영구히 남으므로, Secret 에 둔 키를
-      # 배포하는 사이트의 data/club.json 에만 넣는다. 저장소 파일은 바뀌지 않는다.
-      - name: 인스타 피드 키 넣기
+      # 인스타 최근 게시물을 Feedframer 에서 가져와 배포하는 사이트의 data/instagram.json 에만
+      # 넣는다. 키(Secret)는 이 단계에서만 쓰고 사이트에는 올라가지 않는다.
+      - name: 인스타 게시물 가져오기
         env:
-          FEED_KEY: ${{ secrets.FEEDFRAMER_API_KEY }}
-        run: |
-          key="$(printf '%s' "$FEED_KEY" | tr -d '[:space:]')"
-          if [ -z "$key" ]; then
-            echo "::warning::FEEDFRAMER_API_KEY 가 없어 인스타 섹션에 자리표시 그림이 보입니다."
-            exit 0
-          fi
-          jq --arg key "$key" '.contact.instagramFeedKey = $key' data/club.json > club.json.tmp
-          mv club.json.tmp data/club.json
-          echo "인스타 피드 키를 넣었습니다."
+          FEEDFRAMER_API_KEY: ${{ secrets.FEEDFRAMER_API_KEY }}
+          LIVE_INSTAGRAM_URL: ${{ env.SITE_URL }}/data/instagram.json
+        run: node scripts/instagram-from-feedframer.mjs
 
       # club.json 의 galleryAlbumUrl 앨범에서 사진 주소를 뽑아 배포하는 사이트의
       # data/gallery.json 에만 넣는다. 실패하면 지금 사이트의 갤러리를 유지한다.
@@ -63,7 +55,7 @@ jobs:
           LIVE_GALLERY_URL: ${{ env.SITE_URL }}/data/gallery.json
         run: node scripts/gallery-from-album.mjs
 
-      # 예약 실행은 갤러리가 바뀌었을 때만 배포한다. push·수동 실행은 항상 배포한다.
+      # 예약 실행은 갤러리나 인스타 게시물이 바뀌었을 때만 배포한다. push·수동 실행은 항상 배포한다.
       - name: 배포 여부 결정
         id: decide
         run: |
@@ -71,20 +63,31 @@ jobs:
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # 사용자 도메인을 연결하면 github.io 주소가 그 도메인으로 넘어가므로 따라갑니다(-L).
-          live="$(curl -fsSL "$SITE_URL/data/gallery.json" || true)"
-          if [ "$live" = "$(cat data/gallery.json)" ]; then
-            echo "갤러리가 그대로라 배포하지 않습니다."
-            echo "deploy=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "갤러리가 바뀌어 다시 배포합니다."
+          changed=false
+          for name in gallery instagram; do
+            # 사용자 도메인을 연결하면 github.io 주소가 그 도메인으로 넘어가므로 따라갑니다(-L).
+            live="$(curl -fsSL "$SITE_URL/data/$name.json" || true)"
+            if [ "$live" != "$(cat "data/$name.json")" ]; then
+              echo "$name 이(가) 바뀌었습니다."
+              changed=true
+            fi
+          done
+          if [ "$changed" = true ]; then
+            echo "다시 배포합니다."
             echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "바뀐 게 없어 배포하지 않습니다."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # 관리용 문서·스크립트는 사이트에 올리지 않습니다. 저장소에는 그대로 남습니다.
+      # 관리용 문서·스크립트와 배포 때만 쓰는 값은 사이트에 올리지 않습니다.
+      # 저장소에는 그대로 남습니다.
       - name: 관리용 파일 빼기
         if: steps.decide.outputs.deploy == 'true'
-        run: rm -rf README.md CLAUDE.md scripts .gitignore
+        run: |
+          rm -rf README.md CLAUDE.md scripts .gitignore .nojekyll
+          jq 'del(.galleryAlbumUrl)' data/club.json > club.json.tmp
+          mv club.json.tmp data/club.json
 
       - name: 사이트 업로드
         if: steps.decide.outputs.deploy == 'true'

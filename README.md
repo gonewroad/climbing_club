@@ -22,16 +22,18 @@
 │   │   ├── schedule.js 일정 리스트 렌더
 │   │   ├── gallery.js  갤러리 그리드 + 라이트박스 (깨진 사진은 자동으로 뺌)
 │   │   ├── join.js     가입 페이지 신청서 영역 (항목 안내 · 바로 작성 · QR · 공유)
-│   │   ├── instagram.js 인스타 섹션에 최근 게시물 표시 (Feedframer 에서 바로 불러옴)
+│   │   ├── instagram.js 인스타 섹션에 최근 게시물 표시 (data/instagram.json)
 │   │   └── vendor/
 │   │       └── qrcode.js  QR 생성 라이브러리 (qrcode-generator 2.0.4, MIT)
 │   └── img/            히어로 · 갤러리 이미지 (현재는 자리표시용 SVG)
 ├── scripts/
-│   └── gallery-from-album.mjs  구글 포토 앨범 → 갤러리 (배포 때 실행)
+│   ├── gallery-from-album.mjs        구글 포토 앨범 → 갤러리 (배포 때 실행)
+│   └── instagram-from-feedframer.mjs 인스타 최근 게시물 → 인스타 섹션 (배포 때 실행)
 └── data/               ← 내용 수정은 대부분 여기서만 하면 됩니다
     ├── club.json       동아리 기본 정보 (이름 · 활동 지역 · 회비 · 모임 시간 · 연락처 · 모집)
     ├── schedule.json   일정
     ├── gallery.json    기본 사진 목록 — 구글 포토 앨범을 못 읽을 때만 쓰임
+    ├── instagram.json  빈 목록 — 배포할 때 인스타 최근 게시물로 채워짐
     └── faq.json        자주 묻는 질문
 ```
 
@@ -100,14 +102,13 @@ JSON에서 자주 실수하는 것:
 | `tagline` | 푸터 브랜드 아래 한 줄 |
 | `intro` | 첫 화면 큰 제목 아래 설명문. `{name}` 자리에 동아리 이름(`name`)이 포인트 색으로 들어갑니다 |
 | `cohort` | 소개 섹션 "기수" 카드 |
-| `galleryAlbumUrl` | 갤러리에 쓸 구글 포토 공유 앨범 주소 |
+| `galleryAlbumUrl` | 갤러리에 쓸 구글 포토 공유 앨범 주소. 배포 때만 쓰고 사이트에는 올라가지 않습니다 |
 | `area` | "주요 활동 지역" — 첫 화면 메타, 푸터, 가입 페이지 |
 | `fee.amount` | 첫 화면 메타, 가입 페이지 |
 | `fee.includes` / `.note` | 가입 페이지 회비 설명 (두 줄) |
 | `meetings` | 첫 화면 "정기 모임", 푸터, 가입 페이지. `time` 은 비워 두면 표시하지 않습니다 |
 | `contact.instagram` | 인스타 섹션 핸들 |
 | `contact.instagramUrl` | 인스타 버튼 링크 (4곳) |
-| `contact.instagramFeedKey` | **비워 두세요.** 배포할 때 GitHub Secret 의 키가 자동으로 들어갑니다 (아래 "인스타 피드" 참고) |
 | `contact.openChatUrl` | 푸터 오픈채팅 링크 |
 | `recruit.open` | `false` 로 바꾸면 배지가 "모집 마감"으로 |
 | `recruit.nextPeriod` | 가입 CTA, 가입 페이지 "모집 기간" |
@@ -167,7 +168,7 @@ FAQ 를 함께 볼 수 있고 다음 학기에 신청서가 바뀌어도 링크�
 없는 링크를 방문자에게 보이지 않기 위해서입니다. 푸터의 카카오 오픈채팅
 링크가 지금 그런 상태입니다.
 
-**아직 화면에 연결되지 않은 키**: `contact.email`, `recruit.period`. 채워도 어디에도 표시되지 않습니다.
+**아직 화면에 연결되지 않은 키**: `contact.email`. 채워도 어디에도 표시되지 않습니다.
 
 ### JSON에 없는 것
 
@@ -279,8 +280,12 @@ Pages 사이트를 새로 만들 권한이 없어서 자동화할 수 없습니�
 
 이후에는 `main` 에 푸시할 때마다 자동 배포됩니다.
 
-`README.md`, `CLAUDE.md`, `scripts/` 같은 관리용 파일은 배포할 때 빼므로 사이트 주소로는
-열리지 않습니다. 방문자에게 보이는 문구에는 파일 이름 같은 관리용 안내를 넣지 마세요.
+`README.md`, `CLAUDE.md`, `scripts/` 같은 관리용 파일과 `club.json` 의 앨범 주소는 배포할 때
+빼므로 사이트 주소로는 열리지 않습니다. 방문자에게 보이는 문구에는 파일 이름 같은 관리용
+안내를 넣지 마세요.
+
+> 저장소가 **공개**라서 저장소에 있는 파일은 GitHub 에서 누구나 볼 수 있습니다. 비밀번호나
+> 키는 파일에 적지 말고 저장소 Secret 에만 넣으세요.
 
 워크플로 없이 가고 싶다면 Source 를 **Deploy from a branch** (`main` / `/ (root)`)
 로 두어도 됩니다. 그때는 `.github/workflows/deploy-pages.yml` 을 지우세요.
@@ -350,53 +355,48 @@ Pages 사이트를 새로 만들 권한이 없어서 자동화할 수 없습니�
 ## 인스타 피드
 
 메인 페이지 인스타 섹션의 사진 4장은 동아리 인스타(@kraken_climbing)의
-최근 게시물입니다. **방문자 브라우저가 Feedframer 에서 바로 불러오며, 사진을
-저장소에 저장하지 않습니다.**
+최근 게시물입니다. **배포할 때 Feedframer 에서 게시물 목록을 가져와 사이트에 넣고,
+사진 파일은 저장소에 저장하지 않습니다.**
 
 ```
-방문자 브라우저 ──▶ Feedframer API ──▶ 최근 게시물 목록
-               └──▶ Feedframer 사진 서버(cdn.feedframer.com) ──▶ 사진 표시
+배포 워크플로 ──(Secret 키)──▶ Feedframer API ──▶ 배포되는 사이트의 data/instagram.json
+                                                  (게시물 링크 · 사진 주소 · 종류 · 설명만)
+방문자 브라우저 ──▶ Feedframer 사진 서버(cdn.feedframer.com) ──▶ 사진 표시
 ```
 
-- 인스타 섹션 근처까지 스크롤했을 때만 불러옵니다. 원본 사진이 커서입니다.
-- 사진을 다 불러온 뒤에 바꿔 끼웁니다. 키가 없거나 불러오기에 실패하면 자리표시
-  그림이 그대로 보입니다.
-- 인스타에서 게시물을 지우면 Feedframer 가 갱신되는 대로 사이트에서도 사라집니다.
-  저장소에 남는 기록이 없습니다. 다만 사진 사본은 Feedframer 서버에 있으므로, 그쪽에서
-  언제 지워지는지는 Feedframer 정책을 따릅니다.
+- **키는 사이트에 올라가지 않습니다.** 배포 단계에서만 쓰고, 사이트에는 게시물 목록만 올라갑니다.
+- 사이트를 고쳐서 푸시할 때마다, 그리고 6시간마다 게시물을 다시 가져옵니다. Feedframer
+  무료 플랜은 하루 한 번 인스타를 확인하므로 이걸로 충분합니다.
+- 인스타 섹션 근처까지 스크롤했을 때만 사진을 불러옵니다. 원본 사진이 커서입니다.
+- 게시물을 못 가져오면 지금 사이트에 떠 있는 게시물을 그대로 씁니다. 그것도 없으면
+  자리표시 그림이 보입니다.
+- 인스타에서 게시물을 지우면 Feedframer 가 갱신된 뒤 다음 배포 때 사이트에서도 사라집니다.
+  사진 사본은 Feedframer 서버에 있으므로, 그쪽에서 언제 지워지는지는 Feedframer 정책을 따릅니다.
 - 화면에 보일 개수는 `index.html` 의 `data-instagram data-limit="4"` 에서 바꿉니다.
 
 **키는 GitHub Secret 에 둡니다** — Feedframer 대시보드의 **API Token** 을 저장소
 **Settings → Secrets and variables → Actions** 의 `FEEDFRAMER_API_KEY` 에 넣어 둡니다.
-배포할 때 `.github/workflows/deploy-pages.yml` 이 이 키를 꺼내 **배포되는 사이트의**
-`data/club.json` 에만 넣습니다. 저장소의 `club.json` 은 `instagramFeedKey` 가 빈 채로
-그대로입니다.
+파일에 키를 직접 적지 마세요. 저장소가 공개라서 커밋 기록에 영구히 남습니다.
 
-`club.json` 에 키를 직접 적지 마세요. 저장소가 공개라서 커밋 기록에 영구히 남습니다.
-
-키는 방문자 브라우저가 써야 하므로 배포된 사이트의 소스에는 보입니다. Feedframer 는
-키로 할 수 있는 일이 **이 계정의 공개 게시물 읽기뿐**이라 브라우저에 노출해도 괜찮다고
-안내합니다. 혹시 남용되는 것 같으면 Feedframer 대시보드에서 키를 새로 발급하고 Secret
-을 바꾼 뒤 다시 배포(Actions → Deploy to GitHub Pages → Run workflow)하세요.
-
-**새 게시물이 사이트에 뜨기까지** — Feedframer 무료 플랜은 하루 한 번 인스타를
-확인합니다. 급하면 Feedframer 대시보드에서 새로고침하세요(하루 1회 가능).
+**새 게시물을 바로 띄우려면** — Feedframer 대시보드에서 새로고침(하루 1회 가능)한 뒤
+Actions → **Deploy to GitHub Pages** → **Run workflow**.
 
 **필요한 설정**
 
 | 항목 | 위치 |
 | --- | --- |
-| Feedframer API 토큰 | 저장소 Secret `FEEDFRAMER_API_KEY` (배포 때 자동으로 사이트에 들어감) |
+| Feedframer API 토큰 | 저장소 Secret `FEEDFRAMER_API_KEY` |
 | 인스타 계정 연결 | Feedframer 대시보드. 계정은 프로페셔널(크리에이터·비즈니스)이어야 함 |
 
-인스타 접근 토큰 갱신은 Feedframer 가 알아서 합니다.
+인스타 접근 토큰 갱신은 Feedframer 가 알아서 합니다. 인스타 계정을 **다른 계정으로**
+바꾸면 Feedframer 에 새 계정을 연결하고 새 키로 Secret 을 바꾼 뒤 다시 배포하세요.
 
 **사진이 안 바뀌면**
 
 | 증상 | 확인할 것 |
 | --- | --- |
 | 배포 기록에 노란 경고 `FEEDFRAMER_API_KEY 가 없어…` | Secret 이 없거나 이름이 다름 |
-| 개발자도구(F12) Console 에 `[인스타 피드] 불러오기 실패` | 키가 틀림. Feedframer 에서 다시 복사해 Secret 갱신 후 재배포 |
+| 배포 기록에 노란 경고 `인스타 게시물을 가져오지 못했습니다 (Feedframer 응답 401)` 등 | 키가 틀림. Feedframer 에서 다시 복사해 Secret 갱신 후 재배포 |
 
 **그만 쓰려면** — Secret `FEEDFRAMER_API_KEY` 를 지우고 다시 배포한 뒤, 인스타
 **설정 → 웹사이트 권한** 에서 FeedFramer-IG 연결을 해제하세요.
