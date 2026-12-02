@@ -42,7 +42,8 @@
     const body = el("div", "event__body");
     body.appendChild(el("h3", "event__title", "")).textContent = item.title || "";
 
-    const subParts = [item.location, item.note].filter(Boolean);
+    // 시간 · 장소 · 메모 순서로 한 줄에 보여줍니다. 없는 값은 건너뜁니다.
+    const subParts = [item.time, item.location, item.note].filter(Boolean);
     if (subParts.length) {
       const sub = el("p", "event__sub");
       subParts.forEach(function (text) {
