@@ -26,10 +26,11 @@
 │   │   ├── notice.js   공지 팝업 (data/notice.json, 메인 · 가입 페이지)
 │   │   └── vendor/
 │   │       └── qrcode.js  QR 생성 라이브러리 (qrcode-generator 2.0.4, MIT)
-│   └── img/            히어로 · 갤러리 이미지 (현재는 자리표시용 SVG)
+│   └── img/            히어로 · 갤러리 이미지, 첫 화면 질감 글자 심볼(kraken-climb.svg)
 ├── scripts/
 │   ├── gallery-from-album.mjs        구글 포토 앨범 → 갤러리 (배포 때 실행)
-│   └── instagram-from-feedframer.mjs 인스타 최근 게시물 → 인스타 섹션 (배포 때 실행)
+│   ├── instagram-from-feedframer.mjs 인스타 최근 게시물 → 인스타 섹션 (배포 때 실행)
+│   └── make-wordmark.mjs             첫 화면 질감 글자 심볼 만들기 (필요할 때만 직접 실행)
 └── data/               ← 내용 수정은 대부분 여기서만 하면 됩니다
     ├── club.json       동아리 기본 정보 (이름 · 활동 지역 · 회비 · 모임 시간 · 연락처 · 모집)
     ├── schedule.json   일정
@@ -231,7 +232,7 @@ FAQ 를 함께 볼 수 있고 다음 학기에 신청서가 바뀌어도 링크�
 --accent: #ff6b2c;   /* 이 한 줄이 주황색 전부를 결정합니다 */
 ```
 
-버튼, 로고 마름모, `ABOUT` 같은 라벨, 첫 화면의 "수도권 대학교 연합"과 원형 엠블럼, FAQ의 `+` 기호,
+버튼, 로고 마름모, `ABOUT` 같은 라벨, 첫 화면의 "수도권 대학교 연합", FAQ의 `+` 기호,
 "다음 모임" 배지가 모두 이 값에서 나옵니다.
 
 | 토큰 | 담당하는 곳 |
@@ -270,13 +271,14 @@ FAQ 를 함께 볼 수 있고 다음 학기에 신청서가 바뀌어도 링크�
 
 ### 자주 하는 수정
 
-**첫 화면 큰 제목 · 원형 엠블럼 글자** — `index.html` 의 `<!-- 히어로 -->` 부분
+**첫 화면 큰 제목 · 질감 글자 심볼** — `index.html` 의 `<!-- 히어로 -->` 부분
 
 - 큰 제목: `<h1 class="hero__title">` 안. `<em>` 으로 감싼 부분이 주황색입니다
-- 엠블럼 가운데 글자: `hero__emblem-core` 안의 `KRAKEN<br />CLIMB`
-- 엠블럼 바깥을 도는 글자: `<textPath …>` 안. 글자 수를 많이 바꾸면 `textLength` 값
-  (원 한 바퀴 길이)에 맞춰 자동으로 간격이 늘거나 줄어듭니다
 - 제목 아래 설명문은 `data/club.json` 의 `intro` 에서 바꿉니다
+- 오른쪽 KRAKEN / CLIMB 질감 글자는 그림 파일 `assets/img/kraken-climb.svg` 입니다.
+  - 색만 바꿀 때: 파일 안 `<path … fill="#5b7c86" stroke="#5b7c86">` 의 색을 둘 다 고칩니다
+  - 글자 · 질감을 바꿀 때: `scripts/make-wordmark.mjs` 맨 위 `LINES` · `TEXTURES` 를 고친 뒤
+    `npm install --no-save opentype.js@1.3.4 pretendard@1.3.9` → `node scripts/make-wordmark.mjs`
 
 **포인트 색 바꾸기** — `base.css`
 

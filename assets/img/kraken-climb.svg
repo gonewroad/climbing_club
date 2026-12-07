@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 623 308" width="623" height="308">
+  <!-- scripts/make-wordmark.mjs 로 만든 파일입니다 -->
+  <defs>
+    <filter id="wm-felt" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="10" result="puff"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="nA"/>
+      <feComposite in="puff" in2="nA" operator="arithmetic" k2="1" k3="0.38" k4="-0.19" result="height0"/>
+      <feComposite in="height0" in2="height0" operator="arithmetic" k2="1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="8" diffuseConstant="1.3" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="44"/></feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="8" specularConstant="0.06" specularExponent="16" lighting-color="#fff" result="specl"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+      <feBlend in="shape" in2="light" mode="multiply" result="lit"/>
+      <feComposite in="lit" in2="shape" operator="in" result="litIn"/>
+      <feComposite in="specl" in2="shape" operator="in" result="specIn"/>
+      <feComposite in="litIn" in2="specIn" operator="arithmetic" k2="1" k3="1" result="surf"/>
+      
+      <feGaussianBlur in="shape" stdDeviation="5" result="sb"/>
+      <feOffset in="sb" dx="4" dy="9" result="so"/>
+      <feFlood flood-color="#000" flood-opacity="0.65"/>
+      <feComposite in2="so" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="surf"/></feMerge>
+    </filter>
+    <filter id="wm-sand" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="11" result="puff"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="nA"/>
+      <feComposite in="puff" in2="nA" operator="arithmetic" k2="1" k3="0.2" k4="-0.1" result="height0"/>
+      <feComposite in="height0" in2="height0" operator="arithmetic" k2="1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="9" diffuseConstant="1.25" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="44"/></feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="9" specularConstant="0.4" specularExponent="16" lighting-color="#fff" result="specl"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+      <feBlend in="shape" in2="light" mode="multiply" result="lit"/>
+      <feComposite in="lit" in2="shape" operator="in" result="litIn"/>
+      <feComposite in="specl" in2="shape" operator="in" result="specIn"/>
+      <feComposite in="litIn" in2="specIn" operator="arithmetic" k2="1" k3="1" result="surf"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="5" result="sn"/>
+      <feColorMatrix in="sn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="snA"/>
+      <feComponentTransfer in="snA" result="dots"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1"/></feComponentTransfer>
+      <feComposite in="dots" in2="shape" operator="in" result="dotsIn"/>
+      <feFlood flood-color="#3a2a18" flood-opacity="0.5"/>
+      <feComposite in2="dotsIn" operator="in" result="speckCol"/>
+      <feGaussianBlur in="shape" stdDeviation="5" result="sb"/>
+      <feOffset in="sb" dx="4" dy="9" result="so"/>
+      <feFlood flood-color="#000" flood-opacity="0.65"/>
+      <feComposite in2="so" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="surf"/><feMergeNode in="speckCol"/></feMerge>
+    </filter>
+    <filter id="wm-moss" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="5" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="7" result="puff"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="nA"/>
+      <feComposite in="puff" in2="nA" operator="arithmetic" k2="1" k3="0.9" k4="-0.45" result="height0"/>
+      <feComposite in="height0" in2="height0" operator="arithmetic" k2="1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="6" diffuseConstant="1.35" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="44"/></feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="6" specularConstant="0.05" specularExponent="16" lighting-color="#fff" result="specl"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+      <feBlend in="shape" in2="light" mode="multiply" result="lit"/>
+      <feComposite in="lit" in2="shape" operator="in" result="litIn"/>
+      <feComposite in="specl" in2="shape" operator="in" result="specIn"/>
+      <feComposite in="litIn" in2="specIn" operator="arithmetic" k2="1" k3="1" result="surf"/>
+      
+      <feGaussianBlur in="shape" stdDeviation="5" result="sb"/>
+      <feOffset in="sb" dx="4" dy="9" result="so"/>
+      <feFlood flood-color="#000" flood-opacity="0.65"/>
+      <feComposite in2="so" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="surf"/></feMerge>
+    </filter>
+    <filter id="wm-clay" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="10" result="puff"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="nA"/>
+      <feComposite in="puff" in2="nA" operator="arithmetic" k2="1" k3="0.18" k4="-0.09" result="height0"/>
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" seed="15" result="cn"/>
+      <feColorMatrix in="cn" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="cnA"/>
+      <feComponentTransfer in="cnA" result="crack"><feFuncA type="discrete" tableValues="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/></feComponentTransfer>
+      <feComposite in="height0" in2="crack" operator="arithmetic" k2="1" k3="-0.9" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="8" diffuseConstant="1.25" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="44"/></feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="8" specularConstant="0.18" specularExponent="16" lighting-color="#fff" result="specl"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+      <feBlend in="shape" in2="light" mode="multiply" result="lit"/>
+      <feComposite in="lit" in2="shape" operator="in" result="litIn"/>
+      <feComposite in="specl" in2="shape" operator="in" result="specIn"/>
+      <feComposite in="litIn" in2="specIn" operator="arithmetic" k2="1" k3="1" result="surf"/>
+      <feComposite in="crack" in2="shape" operator="in" result="crackIn"/>
+      <feFlood flood-color="#4a2a1c" flood-opacity="0.7"/>
+      <feComposite in2="crackIn" operator="in" result="crackCol"/>
+      <feGaussianBlur in="shape" stdDeviation="5" result="sb"/>
+      <feOffset in="sb" dx="4" dy="9" result="so"/>
+      <feFlood flood-color="#000" flood-opacity="0.65"/>
+      <feComposite in2="so" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="surf"/><feMergeNode in="crackCol"/></feMerge>
+    </filter>
+    <filter id="wm-fiber" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.07" numOctaves="3" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="9" result="puff"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="nA"/>
+      <feComposite in="puff" in2="nA" operator="arithmetic" k2="1" k3="0.7" k4="-0.35" result="height0"/>
+      <feComposite in="height0" in2="height0" operator="arithmetic" k2="1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="7" diffuseConstant="1.3" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="44"/></feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="7" specularConstant="0.15" specularExponent="16" lighting-color="#fff" result="specl"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+      <feBlend in="shape" in2="light" mode="multiply" result="lit"/>
+      <feComposite in="lit" in2="shape" operator="in" result="litIn"/>
+      <feComposite in="specl" in2="shape" operator="in" result="specIn"/>
+      <feComposite in="litIn" in2="specIn" operator="arithmetic" k2="1" k3="1" result="surf"/>
+      
+      <feGaussianBlur in="shape" stdDeviation="5" result="sb"/>
+      <feOffset in="sb" dx="4" dy="9" result="so"/>
+      <feFlood flood-color="#000" flood-opacity="0.65"/>
+      <feComposite in2="so" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="surf"/></feMerge>
+    </filter>
+    <filter id="wm-stone" x="-20%" y="-20%" width="145%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="9" result="puff"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="nA"/>
+      <feComposite in="puff" in2="nA" operator="arithmetic" k2="1" k3="0.9" k4="-0.45" result="height0"/>
+      <feComposite in="height0" in2="height0" operator="arithmetic" k2="1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="8" diffuseConstant="1.25" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="44"/></feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="8" specularConstant="0.25" specularExponent="16" lighting-color="#fff" result="specl"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+      <feBlend in="shape" in2="light" mode="multiply" result="lit"/>
+      <feComposite in="lit" in2="shape" operator="in" result="litIn"/>
+      <feComposite in="specl" in2="shape" operator="in" result="specIn"/>
+      <feComposite in="litIn" in2="specIn" operator="arithmetic" k2="1" k3="1" result="surf"/>
+      
+      <feGaussianBlur in="shape" stdDeviation="5" result="sb"/>
+      <feOffset in="sb" dx="4" dy="9" result="so"/>
+      <feFlood flood-color="#000" flood-opacity="0.65"/>
+      <feComposite in2="so" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="surf"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M33.0 127.2L55.3 127.2L55.3 105.1L63.2 95.0L82.7 127.2L109.4 127.2L79.8 80.2L108.9 42.4L82.7 42.4L56.5 77.0L55.3 77.0L55.3 42.4L33.0 42.4Z" fill="#5b7c86" stroke="#5b7c86" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-felt)"/>
+  <path d="M128.5 127.2L150.8 127.2L150.8 99.0L159.5 99.0L174.5 127.2L198.8 127.2L181.5 95.4C190.6 91.1 196.0 82.8 196.0 71.1C196.0 53.1 183.6 42.4 164.6 42.4L128.5 42.4ZM150.8 81.5L150.8 60.2L159.4 60.2C167.9 60.2 172.7 63.6 172.7 71.1C172.7 78.5 167.9 81.5 159.4 81.5Z" fill="#b8956a" stroke="#b8956a" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-sand)"/>
+  <path d="M239.6 127.2L244.7 110.6L273.2 110.6L278.2 127.2L302.2 127.2L274.1 42.4L243.8 42.4L215.5 127.2ZM249.8 93.7L258.5 65.2L259.2 65.2L268.0 93.7Z" fill="#6f8a58" stroke="#6f8a58" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-moss)"/>
+  <path d="M323.3 127.2L345.5 127.2L345.5 105.1L353.4 95.0L373.0 127.2L399.7 127.2L370.0 80.2L399.1 42.4L373.0 42.4L346.7 77.0L345.5 77.0L345.5 42.4L323.3 42.4Z" fill="#b5603c" stroke="#b5603c" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-clay)"/>
+  <path d="M418.7 127.2L479.2 127.2L479.2 109.2L441.0 109.2L441.0 93.8L476.1 93.8L476.1 75.8L441.0 75.8L441.0 60.4L479.3 60.4L479.3 42.4L418.7 42.4Z" fill="#5f7f8a" stroke="#5f7f8a" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-fiber)"/>
+  <path d="M576.6 42.4L554.4 42.4L554.4 87.9L553.7 87.9L522.6 42.4L503.6 42.4L503.6 127.2L525.9 127.2L525.9 81.4L526.5 81.4L558.0 127.2L576.6 127.2Z" fill="#8d8780" stroke="#8d8780" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-stone)"/>
+  <path d="M153.5 194.3L176.1 194.3C174.2 173.4 158.9 161.6 137.8 161.6C114.9 161.6 97.0 176.9 97.0 205.2C97.0 233.3 114.5 248.8 137.8 248.8C162.2 248.8 174.9 231.9 176.1 217.4L153.5 217.1C152.3 224.6 146.8 229.3 138.2 229.3C126.8 229.3 120.0 221.1 120.0 205.2C120.0 190.1 126.6 181.0 138.4 181.0C147.4 181.0 152.8 186.3 153.5 194.3Z" fill="#b5603c" stroke="#b5603c" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-clay)"/>
+  <path d="M199.5 247.6L256.3 247.6L256.3 229.6L221.7 229.6L221.7 162.8L199.5 162.8Z" fill="#5b7c86" stroke="#5b7c86" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-felt)"/>
+  <path d="M300.8 162.8L278.5 162.8L278.5 247.6L300.8 247.6Z" fill="#6f8a58" stroke="#6f8a58" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-moss)"/>
+  <path d="M324.9 162.8L324.9 247.6L346.7 247.6L346.7 197.3L347.4 197.3L366.6 247.0L380.0 247.0L399.3 197.7L400.0 197.7L400.0 247.6L421.8 247.6L421.8 162.8L394.0 162.8L373.9 212.1L372.8 212.1L352.7 162.8Z" fill="#b8956a" stroke="#b8956a" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-sand)"/>
+  <path d="M445.9 247.6L485.3 247.6C503.8 247.6 515.0 237.5 515.0 223.7C515.0 211.6 506.1 203.8 495.4 203.4L495.4 202.6C505.1 200.6 511.7 193.5 511.7 184.1C511.7 171.1 501.5 162.8 482.2 162.8L445.9 162.8ZM479.5 229.7L468.1 229.7L468.1 211.2L479.9 211.2C487.0 211.2 491.5 214.7 491.5 220.9C491.5 226.6 487.5 229.7 479.5 229.7ZM478.1 197.2L468.1 197.2L468.1 180.3L478.5 180.3C484.5 180.3 488.8 183.4 488.8 188.8C488.8 194.2 484.3 197.2 478.1 197.2Z" fill="#8d8780" stroke="#8d8780" stroke-width="6.6" stroke-linejoin="round" paint-order="stroke" filter="url(#wm-stone)"/>
+</svg>

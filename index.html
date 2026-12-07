@@ -70,28 +70,18 @@
           />
         </div>
 
-        <!-- 뒤에 옅게 깔리는 큰 KRAKEN 외곽선 글자 (장식) -->
-        <p class="hero__wordmark" aria-hidden="true">KRAKEN</p>
-
         <div class="container hero__inner">
           <div class="hero__top">
             <span class="badge" data-recruit-open>신입 모집 중</span>
 
-            <!-- 오른쪽 원형 엠블럼 (장식). 바깥 글자가 천천히 돕니다 -->
-            <div class="hero__emblem" aria-hidden="true">
-              <svg viewBox="0 0 200 200">
-                <defs>
-                  <path id="hero-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-                </defs>
-                <circle cx="100" cy="100" r="96" />
-                <text>
-                  <textPath href="#hero-ring" textLength="486" lengthAdjust="spacing">
-                    수도권 대학교 연합 · INTERCOLLEGIATE CLIMBING CLUB ·
-                  </textPath>
-                </text>
-              </svg>
-              <div class="hero__emblem-core">KRAKEN<br />CLIMB</div>
-            </div>
+            <!-- 오른쪽 질감 글자 심볼 (장식). 바꾸려면 scripts/make-wordmark.mjs -->
+            <img
+              class="hero__wm"
+              src="assets/img/kraken-climb.svg"
+              alt=""
+              width="623"
+              height="308"
+            />
           </div>
 
           <h1 class="hero__title">
@@ -136,16 +126,21 @@
                 함께 오르고,<br />함께 즐기다
               </h2>
 
-              <p class="about__lead">
-                크라켄 클라이밍은 클라이밍이라는 공통의 관심사로 모인 사람들의
-                동아리입니다.
-              </p>
+              <p class="about__lead">대학생 클라이밍 연합동아리 ‘크라켄’입니다! 🧗‍♂️</p>
 
               <div class="about__body">
                 <p>
-                  정기적인 등반 활동과 다양한 교류를 통해 클라이밍의 즐거움을 함께
-                  나눕니다. 처음 시작하는 사람부터 꾸준히 즐겨온 사람까지, 부담 없이
-                  누구나 함께할 수 있습니다.
+                  클라이밍이 처음인 입문자부터 열정 가득한 숙련자까지, 오직
+                  ‘클라이밍’이라는 공통점 하나로 다양한 대학생들이 모였습니다. 혼자
+                  지원하셔도 금세 어울릴 수 있는 편안하고 활기찬 분위기 속에서 함께
+                  벽을 오르며 성취감을 나눠요. 망설이지 말고 크라켄과 함께 즐거운
+                  클라이밍을 시작해 보세요!
+                </p>
+                <p>
+                  크라켄 클라이밍은 클라이밍이라는 공통의 관심사로 모인 사람들의
+                  동아리입니다. 정기적인 등반 활동과 다양한 교류를 통해 클라이밍의
+                  즐거움을 함께 나눕니다. 처음 시작하는 사람부터 꾸준히 즐겨온
+                  사람까지, 부담 없이 누구나 함께할 수 있습니다.
                 </p>
               </div>
             </div>

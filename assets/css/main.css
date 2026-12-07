@@ -170,74 +170,14 @@
   width: 100%;
 }
 
-/* 뒤에 옅게 깔리는 큰 KRAKEN 외곽선 글자 */
-.hero__wordmark {
+/* 오른쪽 질감 글자 심볼 (assets/img/kraken-climb.svg, scripts/make-wordmark.mjs 로 만듦) */
+.hero__wm {
   position: absolute;
-  z-index: -1;
-  right: -2vw;
-  top: calc(var(--header-h) + 3vh);
-  font-size: clamp(96px, 21vw, 330px);
-  font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(255, 107, 44, 0.22);
-  user-select: none;
+  top: -26px;
+  right: -10px;
+  width: clamp(260px, 27vw, 380px);
+  height: auto;
   pointer-events: none;
-}
-
-/* 오른쪽 원형 엠블럼: 바깥 글자 고리가 돌고, 가운데 KRAKEN CLIMB */
-.hero__emblem {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: clamp(150px, 18vw, 240px);
-  aspect-ratio: 1;
-}
-
-.hero__emblem svg {
-  width: 100%;
-  height: 100%;
-  animation: emblem-spin 36s linear infinite;
-}
-
-.hero__emblem circle {
-  fill: rgba(19, 21, 26, 0.78);
-  stroke: rgba(255, 255, 255, 0.16);
-}
-
-.hero__emblem text {
-  fill: var(--text);
-  font-size: 13.2px;
-  font-weight: 800;
-  letter-spacing: 2.4px;
-}
-
-.hero__emblem-core {
-  position: absolute;
-  inset: 27%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent-ink);
-  text-align: center;
-  font-size: clamp(13px, 1.5vw, 19px);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-}
-
-@keyframes emblem-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__emblem svg {
-    animation: none;
-  }
 }
 
 .hero__title {
@@ -313,15 +253,18 @@
 }
 
 .about__lead {
+  margin-top: 22px;
   font-size: clamp(19px, 2.4vw, 25px);
   line-height: 1.55;
   letter-spacing: -0.025em;
   font-weight: 600;
+  word-break: keep-all;
 }
 
 .about__body {
-  margin-top: 20px;
+  margin-top: 16px;
   color: var(--text-dim);
+  word-break: keep-all; /* 한글 낱말 중간에서 줄이 바뀌지 않게 */
 }
 
 .about__body p + p {
@@ -1367,26 +1310,12 @@
     gap: 12px;
   }
 
-  .hero__emblem {
-    position: relative; /* 가운데 원이 엠블럼 안에 자리 잡도록 */
+  .hero__wm {
+    position: relative;
+    top: -6px;
+    right: -6px;
     flex: none;
-    width: 96px;
-  }
-
-  .hero__emblem text {
-    font-size: 14px;
-  }
-
-  .hero__emblem-core {
-    inset: 21%;
-    font-size: 10px;
-  }
-
-  .hero__wordmark {
-    top: calc(var(--header-h) + 16px);
-    right: -12px;
-    font-size: 27vw;
-    -webkit-text-stroke-width: 1.5px;
+    width: 150px;
   }
 
   .form-slot__actions .btn {

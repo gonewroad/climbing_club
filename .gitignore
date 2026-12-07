@@ -14,3 +14,6 @@ Thumbs.db
 
 # 로그
 *.log
+
+# 심볼 만들 때 잠깐 설치하는 패키지 (scripts/make-wordmark.mjs)
+node_modules/
