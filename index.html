@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>KRAKEN — 클라이밍 연합동아리</title>
+    <title>KRAKEN — 수도권 대학교 연합 클라이밍 동아리</title>
     <meta
       name="description"
       content="운동 경험도, 장비도 없어도 괜찮습니다. 매주 같은 벽 앞에 모여 한 칸씩 더 올라가는 클라이밍 연합동아리 KRAKEN 입니다."
@@ -70,16 +70,36 @@
           />
         </div>
 
+        <!-- 뒤에 옅게 깔리는 큰 KRAKEN 외곽선 글자 (장식) -->
+        <p class="hero__wordmark" aria-hidden="true">KRAKEN</p>
+
         <div class="container hero__inner">
-          <span class="badge" data-recruit-open>신입 모집 중</span>
+          <div class="hero__top">
+            <span class="badge" data-recruit-open>신입 모집 중</span>
+
+            <!-- 오른쪽 원형 엠블럼 (장식). 바깥 글자가 천천히 돕니다 -->
+            <div class="hero__emblem" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <path id="hero-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+                </defs>
+                <circle cx="100" cy="100" r="96" />
+                <text>
+                  <textPath href="#hero-ring" textLength="486" lengthAdjust="spacing">
+                    수도권 대학교 연합 · INTERCOLLEGIATE CLIMBING CLUB ·
+                  </textPath>
+                </text>
+              </svg>
+              <div class="hero__emblem-core">KRAKEN<br />CLIMB</div>
+            </div>
+          </div>
 
           <h1 class="hero__title">
-            벽 앞에서는<br /><em>누구나 처음</em>입니다
+            <em>수도권 대학교 연합</em><br />클라이밍 동아리
           </h1>
 
           <p class="hero__desc" data-club="intro">
-            운동 경험도, 장비도 없어도 괜찮습니다. 매주 같은 벽 앞에 모여 한 칸씩
-            더 올라가는 클라이밍 연합동아리 <em>KRAKEN</em> 입니다.
+            벽 앞에서는 누구나 처음입니다. 운동 경험도, 장비도 없어도 괜찮습니다.
           </p>
 
           <div class="hero__actions">
